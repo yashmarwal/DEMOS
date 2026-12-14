@@ -66,7 +66,7 @@ npm run preview
 ## Put it on Vercel
 
 1. Push this repo to GitHub (it already is, if you are reading this there).
-2. In Vercel, choose **Add New → Project** and import the `demo` repo.
+2. In Vercel, choose **Add New → Project** and import this repo (`yashmarwal/DEMOS`).
 3. Vercel reads `vercel.json`: framework **Vite**, build command `npm run build`,
    output folder `dist`. Leave the defaults and press **Deploy**.
 4. Optional: add a domain such as `demos.phaseline.in` under **Settings → Domains**.
