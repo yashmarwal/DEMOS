@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/standard-italic.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/dm-serif-display/400-italic.css";
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/outfit";
+
+/*
+  One token system for the whole repo. Every sample site sets these CSS variables on its own
+  root element (see src/sites/template/SiteShell.tsx), so the same Tailwind classes
+  (bg-primary, text-ink, font-display ...) take each site's colours and fonts.
+  The values below are Phaseline's own, used by the gallery and the systems demos.
+*/
+:root {
+  --c-bg: #fcf9f3;
+  --c-surface: #f3efe6;
+  --c-ink: #161c28;
+  --c-muted: #5d6270;
+  --c-line: rgba(22, 28, 40, 0.12);
+  --c-primary: #1f2a3a;
+  --c-on-primary: #f5efe3;
+  --c-accent: #b08d57;
+  --c-on-accent: #161c28;
+  --f-display: "Newsreader Variable", Georgia, serif;
+  --f-body: "Inter Variable", system-ui, sans-serif;
+  --r-card: 18px;
+  --r-btn: 999px;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-on-primary);
+  --color-accent: var(--c-accent);
+  --color-on-accent: var(--c-on-accent);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --radius-card: var(--r-card);
+  --radius-btn: var(--r-btn);
+}
+
+@theme {
+  --color-wa: #25d366;
+  --color-pl-navy: #1f2a3a;
+  --color-pl-cream: #f5efe3;
+  --color-pl-gold: #b08d57;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+}
+::selection {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Small helpers used across all demos */
+.eyebrow {
+  font-family: var(--f-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.balance {
+  text-wrap: balance;
+}
+.pretty {
+  text-wrap: pretty;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Custom cursor: only shown on devices with a fine pointer (see MagneticCursor.tsx) */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor input,
+html.has-cursor textarea,
+html.has-cursor select {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: used by the Order Desk invoice */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    background: #fff;
+    color: #000;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
