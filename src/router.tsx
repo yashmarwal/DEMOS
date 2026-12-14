@@ -1,21 +1,32 @@
-import { createRootRoute, createRoute, createRouter, Link, Outlet } from "@tanstack/react-router";
-import { MotionConfig } from "framer-motion";
-import { useEffect } from "react";
-import MagneticCursor from "@/components/MagneticCursor";
-import SmoothScroll from "@/components/SmoothScroll";
-import { Gallery } from "@/gallery/Gallery";
-import { SiteShell } from "@/sites/template/SiteShell";
-import { AboutPage, ContactPage, HomePage, ProductPage, ProductsPage } from "@/sites/template/Pages";
-import { AiAssistant } from "@/systems/AiAssistant";
-import { OrderDesk } from "@/systems/OrderDesk";
+import { createRootRoute, createRoute, createRouter, Link, Outlet, useParams } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect } from "react";
+import type { ComponentType, LazyExoticComponent } from "react";
+import { SITE_LOADERS } from "@/sites";
+import { SYSTEM_LOADERS } from "@/systems";
+
+/*
+  Every page is its own chunk: the gallery, each sample site and each business system.
+  Opening one sample downloads only that sample's code and fonts.
+*/
+
+const Gallery = lazy(() => import("@/gallery/Gallery"));
+
+const siteCache: Record<string, LazyExoticComponent<ComponentType<{ path: string[] }>>> = {};
+const systemCache: Record<string, LazyExoticComponent<ComponentType>> = {};
+
+function Loading() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center" aria-busy="true">
+      <span className="sr-only">Loading</span>
+    </div>
+  );
+}
 
 function RootLayout() {
   return (
-    <MotionConfig reducedMotion="user">
-      <SmoothScroll />
-      <MagneticCursor />
+    <Suspense fallback={<Loading />}>
       <Outlet />
-    </MotionConfig>
+    </Suspense>
   );
 }
 
@@ -27,8 +38,8 @@ export function NotFound() {
     <main className="grid min-h-svh place-items-center bg-[#fcf9f3] px-6 text-center text-[#1f2a3a]">
       <div>
         <p className="eyebrow text-pl-gold">404</p>
-        <h1 className="mt-4 font-['Newsreader_Variable'] text-[44px] leading-tight">This page is not part of the demos</h1>
-        <Link to="/" className="mt-8 inline-flex rounded-full bg-[#1f2a3a] px-6 py-3 text-[14px] font-semibold text-white">
+        <h1 className="mt-4 font-display text-[40px] leading-tight">This page is not part of the demos.</h1>
+        <Link to="/" className="mt-8 inline-flex bg-[#1f2a3a] px-6 py-3 text-[14px] font-semibold text-white">
           See all demos
         </Link>
       </div>
@@ -36,41 +47,44 @@ export function NotFound() {
   );
 }
 
+function SiteRoute() {
+  const params = useParams({ strict: false }) as { slug?: string; _splat?: string };
+  const slug = params.slug ?? "";
+  const load = SITE_LOADERS[slug];
+  if (!load) return <NotFound />;
+  const Site = (siteCache[slug] ??= lazy(load));
+  const path = (params._splat ?? "").split("/").filter(Boolean);
+  return (
+    <Suspense fallback={<Loading />}>
+      <Site path={path} />
+    </Suspense>
+  );
+}
+
+function SystemRoute() {
+  const { system = "" } = useParams({ strict: false }) as { system?: string };
+  const load = SYSTEM_LOADERS[system];
+  if (!load) return <NotFound />;
+  const Sys = (systemCache[system] ??= lazy(load));
+  return (
+    <Suspense fallback={<Loading />}>
+      <Sys />
+    </Suspense>
+  );
+}
+
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFound });
 
-const galleryRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/",
-  validateSearch: (s: Record<string, unknown>): { for?: string } => (typeof s.for === "string" && s.for.trim() ? { for: s.for.slice(0, 60) } : {}),
-  component: Gallery,
+const galleryRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Gallery });
+const siteRoute = createRoute({ getParentRoute: () => rootRoute, path: "/demo/$slug", component: SiteRoute });
+const sitePageRoute = createRoute({ getParentRoute: () => rootRoute, path: "/demo/$slug/$", component: SiteRoute });
+const systemRoute = createRoute({ getParentRoute: () => rootRoute, path: "/systems/$system", component: SystemRoute });
+
+const routeTree = rootRoute.addChildren([galleryRoute, siteRoute, sitePageRoute, systemRoute]);
+
+export const router = createRouter({
+  routeTree,
+  defaultPreload: "intent",
+  scrollRestoration: true,
+  defaultNotFoundComponent: NotFound,
 });
-
-const siteRoute = createRoute({ getParentRoute: () => rootRoute, path: "/demo/$slug", component: SiteShell });
-const siteHome = createRoute({ getParentRoute: () => siteRoute, path: "/", component: HomePage });
-const siteProducts = createRoute({
-  getParentRoute: () => siteRoute,
-  path: "products",
-  validateSearch: (s: Record<string, unknown>): { cat?: string } => (typeof s.cat === "string" && s.cat ? { cat: s.cat } : {}),
-  component: ProductsPage,
-});
-const siteProduct = createRoute({ getParentRoute: () => siteRoute, path: "products/$productId", component: ProductPage });
-const siteAbout = createRoute({ getParentRoute: () => siteRoute, path: "about", component: AboutPage });
-const siteContact = createRoute({ getParentRoute: () => siteRoute, path: "contact", component: ContactPage });
-
-const orderDeskRoute = createRoute({ getParentRoute: () => rootRoute, path: "/systems/order-desk", component: OrderDesk });
-const aiRoute = createRoute({ getParentRoute: () => rootRoute, path: "/systems/ai-assistant", component: AiAssistant });
-
-const routeTree = rootRoute.addChildren([
-  galleryRoute,
-  siteRoute.addChildren([siteHome, siteProducts, siteProduct, siteAbout, siteContact]),
-  orderDeskRoute,
-  aiRoute,
-]);
-
-export const router = createRouter({ routeTree, defaultPreload: "intent", scrollRestoration: false, defaultNotFoundComponent: NotFound });
-
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}

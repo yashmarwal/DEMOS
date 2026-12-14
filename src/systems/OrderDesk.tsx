@@ -160,7 +160,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
   }, [onClose]);
   return (
     <motion.div
-      className="no-print fixed inset-0 z-50 flex items-end justify-center bg-pl-navy/40 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="no-print fixed inset-0 z-50 flex items-end justify-center bg-pl-navy/40 p-0 sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -201,7 +201,7 @@ const TABS: { id: Tab; label: string; icon: ReactNode }[] = [
   { id: "customers", label: "Customers", icon: <Users size={17} /> },
 ];
 
-export function OrderDesk() {
+export default function OrderDesk() {
   const [state, dispatch] = useReducer(reducer, undefined, load);
   const [tab, setTab] = useState<Tab>("dashboard");
   const [editing, setEditing] = useState<Doc | null>(null);

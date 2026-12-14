@@ -1,49 +1,76 @@
 # Phaseline Demos
 
-One repo with every sample Phaseline shows to clients: 11 sample B2B websites, a working
-business system (Order Desk) and an AI catalogue assistant demo. It is a single React app,
-so one Vercel project hosts all of it.
+One repo with the samples Phaseline shows to clients: 11 sample websites for Indian B2B trades
+and 8 working business systems. It is a single React app, so one Vercel project hosts all of it.
 
-Everything inside the samples is placeholder content ("Sample Textiles Co.", sample GSTINs,
-sample numbers). Every WhatsApp, call and email button in the samples reaches **Phaseline**
-(see `src/lib/phaseline.ts`), so when a prospect taps "Enquire" on a demo, the message comes to you.
+Each sample has its own layout, typefaces and colours, chosen for how that trade presents
+itself. Business names, people, numbers and GSTINs inside the samples are placeholders. Every
+WhatsApp, call and email button inside a sample reaches **Phaseline** (`src/lib/phaseline.ts`),
+so when a prospect taps "Enquire" on a demo, the message comes to you.
 
 ## What is inside
 
-| Address | What it is |
-| --- | --- |
-| `/` | **Phaseline Demos** gallery: every sample with a one-line label, filters and search |
-| `/demo/textile-wholesaler` | Textile and fabric wholesaler, Surat |
-| `/demo/apparel-wholesale` | Readymade garment wholesaler, Delhi |
-| `/demo/export-house` | Hand-printed home textile export house, Jaipur |
-| `/demo/industrial-manufacturer` | CNC and precision engineering works, Rajkot |
-| `/demo/trading-distribution` | Electrical and hardware trading and distribution, Delhi |
-| `/demo/building-materials` | Tiles and ceramics manufacturer, Morbi |
-| `/demo/packaging` | Corrugated boxes and printing, Noida |
-| `/demo/chemicals` | Chemicals and industrial supplies, Vapi |
-| `/demo/agro-foods` | Spices and agro exports, Unjha |
-| `/demo/logistics` | Transport, freight and warehousing, with shipment tracking |
-| `/demo/fitness-studio` | Gym and fitness club with plans and corporate wellness |
-| `/systems/order-desk` | Business system: enquiries, GST quotations and invoices, stock, customers |
-| `/systems/ai-assistant` | Catalogue assistant chat (scripted demo, no AI service is called) |
+### Websites
 
-Each sample site has a home page, a catalogue with categories and search, a page for every
-product, an about page and a contact page with a map. Depending on the trade it adds a cost
-calculator, shipment tracker, membership plans, export markets or a machine list.
+| Address | Sample | Trade |
+| --- | --- | --- |
+| `/demo/textile` | Kesar Fabrics | Fabric wholesaler, Surat. Design-code swatch book, rate per metre, sample and bulk enquiry |
+| `/demo/garments` | Northline Knitwear | Private-label knit manufacturer, Tiruppur. Style library, tech-pack timeline, costing request |
+| `/demo/export-house` | Aravali Home & Craft | Block-print home décor exporter, Jaipur. Collections, process, buyer enquiry |
+| `/demo/industrial` | Vardhan Precision Components | CNC job-work unit, Rajkot. Capabilities, machine list, RFQ with drawing details |
+| `/demo/distribution` | Metro Electricals | Electrical distributor, Delhi. 39-product price list, stock status, dealer enquiry |
+| `/demo/tiles` | Stonecraft Ceramics | Tile maker, Morbi. Series by size and finish, box calculator |
+| `/demo/packaging` | Boxwell Packaging | Corrugated box maker, Noida. Box specs, ply and GSM, quote calculator |
+| `/demo/chemicals` | Coastal Specialty Chemicals | Chemical manufacturer, Vapi. Product data with CAS numbers, documents on request |
+| `/demo/agro` | Saffronfield Agro Exports | Spice and seed exporter, Unjha. Grades, specs, export terms |
+| `/demo/logistics` | Highway Cargo Movers | Transport company. Routes, freight quote, consignment tracking |
+| `/demo/fitness` | Ironwood Studio | Fitness studio. Timetable by day, plans, coaches, free session booking |
+
+### Business systems
+
+| Address | What it shows |
+| --- | --- |
+| `/systems/admin-panel` | Website back office: enquiries inbox, products CRUD with bulk actions, homepage text, team roles, activity log. Login is pre-filled. |
+| `/systems/order-desk` | Enquiries to quotation to GST tax invoice (CGST, SGST or IGST), stock and customers |
+| `/systems/gym` | Gym front desk: check-in, fees due, payments with receipts, trials, attendance, broadcasts |
+| `/systems/qr-ordering` | Café QR ordering: guest menu, kitchen screen, counter billing with 5% GST |
+| `/systems/production` | Garment unit job cards by stage, daily output per line, late jobs flagged |
+| `/systems/dealer-portal` | Dealer ordering: slab price list, quick order by code, credit limit check, ledger |
+| `/systems/booking` | Clinic booking: service, doctor, free slots only; front desk day calendar, block time, reminders |
+| `/systems/ai-assistant` | Catalogue assistant that answers from a sample's own catalogue (rule-based, no AI service is called) |
+
+The systems save changes in the visitor's own browser. "Reset sample data" at the bottom of
+each one puts the original data back.
+
+### Samples that work together
+
+- Send an enquiry from `/demo/textile`, then open `/systems/admin-panel`: it is at the top of Enquiries.
+- In the admin panel, change a fabric's rate or hide it, then reload `/demo/textile`.
+- Open `/systems/qr-ordering` in two tabs, one on the guest view and one on the kitchen view
+  (`?view=kitchen`). An order placed as the guest arrives in the kitchen.
 
 ## Show a demo to a client
 
-- **Their name on the sample:** add `?name=` to any demo link, for example
-  `/demo/textile-wholesaler?name=Mehta Fabrics`. The name stays for the visit.
-- **Hide the "sample website" bar:** add `&clean=1`, for example
-  `/demo/textile-wholesaler?name=Mehta Fabrics&clean=1`.
-- **Gallery prepared for them:** `/?for=Mehta Fabrics` shows "Prepared for Mehta Fabrics" and
-  adds a "See it with Mehta Fabrics's name" link and a copy-link button on every card.
-- **Order Desk with their name:** `/systems/order-desk?name=Mehta Fabrics`.
-- **Assistant as another trade:** `/systems/ai-assistant?site=export-house`.
+The gallery has a "Send a sample with the client's name on it" box that builds these links for you.
 
-The Order Desk saves changes in the visitor's own browser. "Reset sample data" puts the
-original data back.
+| Add to the link | What it does |
+| --- | --- |
+| `?name=Mehta Fabrics` | Shows that business name in the sample's header, footer and page titles. Stays for the visit. |
+| `&clean=1` | Hides the "sample website" bar, so it looks like their own site |
+| `/?for=Mehta Fabrics` | Gallery shows "Prepared for Mehta Fabrics" |
+| `/systems/order-desk?name=Mehta Fabrics` | Order desk with their name |
+| `/systems/ai-assistant?site=export-house` | Assistant answering as another sample (any website slug) |
+| `/systems/qr-ordering?view=kitchen` or `?view=counter` | Opens straight on the kitchen or counter screen |
+| `/systems/booking?view=desk` | Opens on the front desk calendar |
+
+Links from the first version (`/demo/textile-wholesaler` and similar) redirect to the new ones on Vercel.
+
+## Photos
+
+Every photo spot works without a file: it shows a drawn plate with a caption. To use a real
+photo, put it in `src/assets/demos/<sample>/` with the file name listed in
+`src/assets/demos/README.md`, for example `src/assets/demos/textile/warehouse.webp`.
+Use photos you own or have the rights to, under about 300 KB each.
 
 ## Run it on your computer
 
@@ -54,9 +81,7 @@ npm install
 npm run dev
 ```
 
-Open the address it prints (usually http://localhost:5173).
-
-To check the production build:
+Open the address it prints (usually http://localhost:5173). To check the production build:
 
 ```bash
 npm run build
@@ -65,70 +90,33 @@ npm run preview
 
 ## Put it on Vercel
 
-1. Push this repo to GitHub (it already is, if you are reading this there).
-2. In Vercel, choose **Add New → Project** and import this repo (`yashmarwal/DEMOS`).
-3. Vercel reads `vercel.json`: framework **Vite**, build command `npm run build`,
-   output folder `dist`. Leave the defaults and press **Deploy**.
-4. Optional: add a domain such as `demos.phaseline.in` under **Settings → Domains**.
+1. In Vercel, choose **Add New → Project** and import `yashmarwal/DEMOS`.
+2. Vercel reads `vercel.json`: framework **Vite**, build command `npm run build`, output
+   folder `dist`. Leave the defaults and press **Deploy**.
+3. Optional: add a domain such as `demos.phaseline.in` under **Settings → Domains**.
 
 There are no environment variables, no database and no paid services. `vercel.json` sends
-every address to the app (so `/demo/...` links work when opened directly) and tells search
-engines not to index the demos.
+every address to the app (so `/demo/...` links work when opened directly), redirects the old
+links and tells search engines not to index the demos.
 
 ## Where to edit things
 
 | What | Where |
 | --- | --- |
 | Phaseline phone, WhatsApp, email, website | `src/lib/phaseline.ts` |
-| One sample's content (name, products, prices, FAQs, colours, fonts) | `src/sites/configs/<slug>.ts` |
-| Wording of shared sections for one sample | the `copy` block in that sample's config |
-| Order of samples on the gallery | `src/sites/registry.ts` |
-| Gallery page text | `src/gallery/Gallery.tsx` |
-| Order Desk sample data (business, customers, items) | `src/systems/orderDeskData.ts` |
-| Assistant rules | `src/systems/AiAssistant.tsx` |
-| Layout shared by all sample sites | `src/sites/template/` |
-| Colours and fonts available | `src/styles.css` and `src/sites/template/theme.ts` |
+| Gallery list: names, trade, city, colours, fonts | `src/sites/meta.ts` |
+| One sample's products, prices, FAQs | `src/sites/<slug>/data.ts` |
+| One sample's pages and layout | `src/sites/<slug>/Site.tsx` |
+| Shared pieces for samples (frame, links, enquiry form, photos) | `src/kit/` |
+| Gallery page | `src/gallery/Gallery.tsx` |
+| Systems list and copy | `src/systems/index.ts` |
+| One system | `src/systems/<name>/` |
+| Admin panel sample team and enquiries | `src/systems/admin/seed.ts` |
+| Order desk sample data | `src/systems/orderDeskData.ts` |
 
-### Point one sample at a real client's number
+## How it stays fast
 
-In that sample's config, inside `contact`, add:
-
-```ts
-whatsapp: "91XXXXXXXXXX",      // country code + number, digits only
-phoneDisplay: "+91 XXXXX XXXXX",
-email: "sales@client.in",
-```
-
-Leave them out to keep enquiries coming to Phaseline.
-
-### Use real photos
-
-Pictures are drawn as illustrations, so the repo needs no image files. To use a photo, put it in
-`public/demos/<slug>/` and add `src` to that picture in the config:
-
-```ts
-picture: { art: { kind: "weave", a: "#7a1f2b", b: "#e8c39e" }, src: "/demos/textile-wholesaler/hero.jpg", alt: "Fabric rolls" },
-```
-
-Use photos you own or have the rights to. Keep each under about 300 KB (WebP or JPG).
-
-## Add a new sample
-
-1. Copy the config closest to the new trade, for example
-   `cp src/sites/configs/packaging.ts src/sites/configs/furniture.ts`.
-2. In the new file, change `slug` (this becomes `/demo/furniture`), the `gallery` label and
-   summary, the business details, `theme`, `categories`, `products` and the rest.
-   Every product's `category` must match a category `id`.
-3. Import it in `src/sites/registry.ts` and add it to the `SITES` list.
-4. Run `npm run build`. TypeScript points out anything missing or misspelt.
-
-## Tech
-
-React 19, Vite, TanStack Router, Tailwind CSS 4, Framer Motion and Lenis smooth scrolling.
-Clipped headline reveals, a preloader that hands over to the hero, counters that start when
-they scroll into view, a sticky enquiry bar on phones, and a soft cursor on desktop only.
-Motion turns itself down for visitors who ask for reduced motion.
-
----
-
-Built by Phaseline · [phaseline.in](https://www.phaseline.in)
+- Every page is its own download: opening one sample loads only that sample's code and fonts.
+- No scroll libraries, custom cursors, preloaders or looping animations. Motion is short and
+  one-off, and turns off for visitors who ask their device for reduced motion.
+- Typefaces are self-hosted, so no requests go to font services.

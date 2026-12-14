@@ -1,24 +1,13 @@
 @import "tailwindcss";
 @import "@fontsource-variable/newsreader";
-@import "@fontsource-variable/newsreader/standard-italic.css";
 @import "@fontsource-variable/inter";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/fraunces/full-italic.css";
-@import "@fontsource-variable/playfair-display";
-@import "@fontsource-variable/playfair-display/wght-italic.css";
-@import "@fontsource-variable/manrope";
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource/dm-serif-display/400.css";
-@import "@fontsource/dm-serif-display/400-italic.css";
-@import "@fontsource-variable/archivo";
-@import "@fontsource-variable/outfit";
 
 /*
-  One token system for the whole repo. Every sample site sets these CSS variables on its own
-  root element (see src/sites/template/SiteShell.tsx), so the same Tailwind classes
-  (bg-primary, text-ink, font-display ...) take each site's colours and fonts.
-  The values below are Phaseline's own, used by the gallery and the systems demos.
+  Global tokens. The gallery and the business systems use Phaseline's own values below.
+  Each sample website sets the same variables on its own root element (see src/kit/site.tsx),
+  so `bg-bg`, `text-ink`, `font-display` and friends take that site's colours and fonts.
+  Fonts for a sample site are imported inside that site's own module, so a visitor only
+  downloads the fonts of the page they open.
 */
 :root {
   --c-bg: #fcf9f3;
@@ -32,8 +21,7 @@
   --c-on-accent: #161c28;
   --f-display: "Newsreader Variable", Georgia, serif;
   --f-body: "Inter Variable", system-ui, sans-serif;
-  --r-card: 18px;
-  --r-btn: 999px;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 @theme inline {
@@ -48,8 +36,7 @@
   --color-on-accent: var(--c-on-accent);
   --font-display: var(--f-display);
   --font-body: var(--f-body);
-  --radius-card: var(--r-card);
-  --radius-btn: var(--r-btn);
+  --font-mono: var(--f-mono);
 }
 
 @theme {
@@ -57,12 +44,10 @@
   --color-pl-navy: #1f2a3a;
   --color-pl-cream: #f5efe3;
   --color-pl-gold: #b08d57;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   -webkit-text-size-adjust: 100%;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 body {
@@ -76,24 +61,10 @@ body {
   color: var(--c-on-accent);
 }
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-/* Small helpers used across all demos */
 .eyebrow {
-  font-family: var(--f-body);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 .no-scrollbar::-webkit-scrollbar {
@@ -108,9 +79,15 @@ html.lenis body {
 .pretty {
   text-wrap: pretty;
 }
-.focus-ring:focus-visible {
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--c-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 a,
 button {
@@ -118,22 +95,89 @@ button {
 }
 input,
 select,
-textarea {
+textarea,
+button {
   font: inherit;
+  color: inherit;
+}
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
-/* Custom cursor: only shown on devices with a fine pointer (see MagneticCursor.tsx) */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
+/*
+  One-shot reveal. Elements with data-reveal ease in once when they first scroll into view
+  (src/kit/reveal.ts adds .in). No loops, no scroll hijacking, off for reduced motion.
+*/
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-html.has-cursor input,
-html.has-cursor textarea,
-html.has-cursor select {
-  cursor: text !important;
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: pl-fade-up 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pl-sheet-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet-in {
+  animation: pl-sheet-in 0.25s ease-out both;
+}
+@keyframes pl-slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.slide-in {
+  animation: pl-slide-in 0.25s ease-out both;
+}
+@keyframes pl-dots {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
   *,
   *::before,
   *::after {
@@ -144,7 +188,6 @@ html.has-cursor select {
   }
 }
 
-/* Print: used by the Order Desk invoice */
 @media print {
   body * {
     visibility: hidden;
@@ -159,17 +202,9 @@ html.has-cursor select {
     padding: 24px;
     background: #fff;
     color: #000;
+    box-shadow: none !important;
   }
   .no-print {
     display: none !important;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }
